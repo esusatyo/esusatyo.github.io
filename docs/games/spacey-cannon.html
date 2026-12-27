@@ -19,14 +19,14 @@ app_store_id: "6788771062"
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Spacey Cannon: a ricochet puzzle shooter for iPhone and iPad</title>
+<title>Spacey Cannon: a ricochet puzzle shooter for iPhone, iPad and Mac</title>
 <meta name="description" content="Bank shots off the walls, pop glowing orbs and keep the field above the red line. Two modes, fully offline, no ads and no in-app purchases.">
 <link rel="canonical" href="https://esusatyo.net/spacey-cannon/">
 <meta name="theme-color" content="#070a1e">
 {% if page.app_store_live %}<meta name="apple-itunes-app" content="app-id={{ page.app_store_id }}">{% endif %}
 <meta property="og:type" content="website">
 <meta property="og:title" content="Spacey Cannon">
-<meta property="og:description" content="A ricochet puzzle shooter for iPhone and iPad. No ads, no in-app purchases, fully offline.">
+<meta property="og:description" content="A ricochet puzzle shooter for iPhone, iPad and Mac. No ads, no in-app purchases, fully offline.">
 <meta property="og:url" content="https://esusatyo.net/spacey-cannon/">
 <meta property="og:image" content="https://esusatyo.net{{ assets }}/social.jpg">
 <meta property="og:image:width" content="1200">
@@ -130,18 +130,7 @@ app_store_id: "6788771062"
   /* The red line */
   .line { border-top: 4px solid var(--red); box-shadow: inset 0 40px 60px -40px rgba(255, 77, 107, .5); }
 
-  /* Badges */
-  .badges { background: var(--nebula); }
-  .badges > p { margin-top: 18px; }
-  .badges ul {
-    list-style: none; margin: 44px 0 0; padding: 0;
-    display: grid; grid-template-columns: repeat(7, 1fr); gap: 20px;
-  }
-  .badges li { font-size: 14px; line-height: 1.4; color: var(--soft); }
-  .badges li img { border-radius: 50%; margin-bottom: 14px; width: 100%; }
-  .badges li b { display: block; color: var(--ink); font: 600 17px/1.2 "Chakra Petch", sans-serif; margin-bottom: 4px; }
-
-  /* Tablet and fair play */
+  /* Devices and fair play */
   .fair { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
   .fair .device { border-radius: 34px; padding: 14px; }
   .fair .device img { border-radius: 20px; }
@@ -161,7 +150,6 @@ app_store_id: "6788771062"
 
   @media (max-width: 1000px) {
     .hero { height: 640px; }
-    .badges ul { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 32px 20px; }
   }
   @media (max-width: 760px) {
     nav { display: none; }
@@ -174,7 +162,6 @@ app_store_id: "6788771062"
     .mode, .fair { grid-template-columns: 1fr; }
     .mode .device { width: min(280px, 80%); }
     .mode .device { order: 2; }
-    .badges ul { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
@@ -182,7 +169,7 @@ app_store_id: "6788771062"
 
 <header class="band top">
   <span class="brand"><img src="{{ assets }}/icon.png" alt="" width="180" height="180">Spacey Cannon</span>
-  <nav aria-label="Page sections"><a href="#modes">Modes</a><a href="#badges">Badges</a><a href="#ipad">iPad</a></nav>
+  <nav aria-label="Page sections"><a href="#modes">Modes</a><a href="#devices">iPad and Mac</a></nav>
 </header>
 
 <main>
@@ -200,7 +187,7 @@ app_store_id: "6788771062"
       <h1>Spacey Cannon</h1>
       <p>Bank a shot off the wall, pop a cluster of orbs, and keep the field above the red line.</p>
       {{ store_button }}
-      <p class="needs">For iPhone and iPad with iOS or iPadOS 17 and later</p>
+      <p class="needs">For iPhone, iPad and Mac. Needs iOS 17, iPadOS 17 or macOS 14, or newer</p>
     </div>
     <div class="phones">
       <svg class="rings" viewBox="0 0 580 730" preserveAspectRatio="xMidYMin meet" stroke-width="22" aria-hidden="true">
@@ -208,7 +195,7 @@ app_store_id: "6788771062"
         <circle cx="115" cy="560" r="205" fill="#73b8ff" fill-opacity=".12" stroke="#73b8ff"/>
         <circle cx="620" cy="620" r="140" fill="#ff8c47" fill-opacity=".14" stroke="#ff8c47"/>
       </svg>
-      <div class="device"><img src="{{ assets }}/menu.webp" width="720" height="1564" alt="The main menu, with buttons to start Gravity or Supernova"></div>
+      <div class="device"><img src="{{ assets }}/supernova.webp" width="720" height="1564" alt="Lining up a bank shot off the left wall"></div>
       <div class="device"><img src="{{ assets }}/chain.webp" width="720" height="1564" alt="One shot sets off six orbs and the game shows Sextuple hit"></div>
     </div>
   </section>
@@ -217,7 +204,7 @@ app_store_id: "6788771062"
     <div class="device"><img loading="lazy" src="{{ assets }}/gravity.webp" width="720" height="1564" alt="Gravity mode: an orb pops while the grid behind bends around the others"></div>
     <div>
       <h2>Gravity bends every shot</h2>
-      <p>The cannon swings on its own, so all you do is tap to fire. Every orb on the field pulls at your shot as it flies past, and bigger orbs pull harder.</p>
+      <p>The cannon swings on its own, so all you do is tap or click to fire. Every orb on the field pulls at your shot as it flies past, and bigger orbs pull harder.</p>
       <p>Your shot settles where it stops and grows to fill the space, so each miss leaves a new obstacle behind.</p>
     </div>
   </section>
@@ -240,29 +227,16 @@ app_store_id: "6788771062"
     </div>
   </section>
 
-  <section class="band badges" id="badges">
-    <h2>Seven badges to brag about</h2>
-    <p>Sign in to Game Center if you’d like to earn them, and to climb the all-time, weekly and best-turn leaderboards for each mode.</p>
-    <ul>
-      <li><img loading="lazy" src="{{ assets }}/badge-pop-star.webp" width="360" height="360" alt=""><b>Pop Star</b>Pop 1,000 orbs</li>
-      <li><img loading="lazy" src="{{ assets }}/badge-serial-popper.webp" width="360" height="360" alt=""><b>Serial Popper</b>Pop 10,000 orbs</li>
-      <li><img loading="lazy" src="{{ assets }}/badge-orbsessed.webp" width="360" height="360" alt=""><b>Orbsessed</b>Pop 100,000 orbs</li>
-      <li><img loading="lazy" src="{{ assets }}/badge-popocalypse-now.webp" width="360" height="360" alt=""><b>Popocalypse Now</b>Pop a million orbs</li>
-      <li><img loading="lazy" src="{{ assets }}/badge-totally-planned-that.webp" width="360" height="360" alt=""><b>Totally Planned That</b>Pop 7 orbs in one shot</li>
-      <li><img loading="lazy" src="{{ assets }}/badge-one-byte-wonder.webp" width="360" height="360" alt=""><b>One Byte Wonder</b>Pop 9 orbs in one shot</li>
-      <li><img loading="lazy" src="{{ assets }}/badge-big-bang-theorist.webp" width="360" height="360" alt=""><b>Big Bang Theorist</b>Pop 10 orbs in one shot</li>
-    </ul>
-  </section>
-
-  <section class="band fair" id="ipad">
+  <section class="band fair" id="devices">
     <div class="device"><img loading="lazy" src="{{ assets }}/ipad.webp" width="1200" height="1600" alt="Gravity mode on an iPad"></div>
     <div>
-      <h2>Made for iPhone and iPad, with no catches</h2>
+      <h2>Made for iPhone, iPad and Mac, with no catches</h2>
       <dl>
         <dt>No ads or in-app purchases</dt><dd>The whole game is there from the first launch.</dd>
         <dt>Plays fully offline</dt><dd>Planes, tunnels and dead zones are all fine.</dd>
-        <dt>No tracking in the game</dt><dd>Scores stay on your device, unless you choose to sign in to Game Center.</dd>
+        <dt>No tracking in the game</dt><dd>Scores stay on your device unless you sign in to Game Center.</dd>
         <dt>No account needed</dt><dd>Open it and start firing.</dd>
+        <dt>Leaderboards if you want them</dt><dd>Sign in to Game Center for all-time, weekly and best-turn rankings in each mode.</dd>
       </dl>
     </div>
   </section>
