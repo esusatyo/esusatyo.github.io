@@ -14,6 +14,7 @@ You can find me on the internet:
 - Email me at esusatyo at gmail dot com.
 
 Some of the things I have vibe coded lately:
+- [Spacey Cannon](https://esusatyo.net/spacey-cannon/)
 - [Sydney golf finder](https://esusatyo.net/sydney-golf-finder/)
 - [Sydney tennis finder](https://esusatyo.net/sydney-tennis-finder/)
 - [Compare Camera Specs](https://comparecameraspecs.com)

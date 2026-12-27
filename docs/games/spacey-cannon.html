@@ -1,0 +1,284 @@
+---
+permalink: /spacey-cannon/
+# Change to true once the game is live on the App Store. It turns every
+# "Coming soon" label into a download link and adds Apple's app banner in Safari.
+app_store_live: false
+app_store_id: "6788771062"
+---
+{%- assign assets = "/assets/spacey-cannon" -%}
+{%- assign store_url = "https://apps.apple.com/app/id" | append: page.app_store_id -%}
+{%- capture store_button -%}
+{%- if page.app_store_live -%}
+<a class="store" href="{{ store_url }}" data-umami-event="App Store click">Get it on the App Store</a>
+{%- else -%}
+<span class="store soon">Coming soon to the App Store</span>
+{%- endif -%}
+{%- endcapture -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spacey Cannon: a ricochet puzzle shooter for iPhone and iPad</title>
+<meta name="description" content="Bank shots off the walls, pop glowing orbs and keep the field above the red line. Two modes, fully offline, no ads and no in-app purchases.">
+<link rel="canonical" href="https://esusatyo.net/spacey-cannon/">
+<meta name="theme-color" content="#070a1e">
+{% if page.app_store_live %}<meta name="apple-itunes-app" content="app-id={{ page.app_store_id }}">{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spacey Cannon">
+<meta property="og:description" content="A ricochet puzzle shooter for iPhone and iPad. No ads, no in-app purchases, fully offline.">
+<meta property="og:url" content="https://esusatyo.net/spacey-cannon/">
+<meta property="og:image" content="https://esusatyo.net{{ assets }}/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ assets }}/icon.png">
+<link rel="apple-touch-icon" href="{{ assets }}/icon.png">
+<link rel="preload" href="{{ assets }}/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Same Umami site as the homepage, so visits show up under /spacey-cannon/ there. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="365e9ee6-1fb5-4a0d-9c74-f6255522a196"></script>
+<style>
+  @font-face { font-family: "Chakra Petch"; font-weight: 600; font-display: swap; src: url("{{ assets }}/chakra-petch-600.woff2") format("woff2"); }
+  @font-face { font-family: "Chakra Petch"; font-weight: 700; font-display: swap; src: url("{{ assets }}/chakra-petch-700.woff2") format("woff2"); }
+
+  /* The palette is the game's own. It is always night here, whatever the system theme. */
+  :root {
+    color-scheme: dark;
+    --space: #070a1e;
+    --nebula: #170b36;
+    --ink: #f3f5ff;
+    --soft: #b4bbdb;
+    --blue: #73b8ff;
+    --teal: #73e0dc;
+    --orange: #ff8c47;
+    --red: #ff4d6b;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body {
+    margin: 0;
+    background: var(--space);
+    color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3 { font-family: "Chakra Petch", "Avenir Next", sans-serif; line-height: 1.08; margin: 0; text-wrap: balance; }
+  h2 { font-size: clamp(32px, 4.4vw, 48px); font-weight: 700; }
+  h3 { font-size: 22px; font-weight: 600; }
+  p { margin: 0; max-width: 34em; color: var(--soft); text-wrap: pretty; }
+  a { color: var(--blue); }
+  a:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; border-radius: 6px; }
+
+  .band {
+    padding-block: clamp(64px, 9vw, 120px);
+    padding-inline: max(24px, 5vw, calc((100vw - 1160px) / 2));
+  }
+
+  /* Header */
+  .top {
+    position: absolute; inset: 0 0 auto; z-index: 2;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding-block: 20px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font: 600 19px "Chakra Petch", sans-serif; }
+  .brand img { width: 40px; border-radius: 10px; }
+  nav { display: flex; gap: 24px; }
+  nav a { color: var(--ink); text-decoration: none; padding: 10px 0; }
+  nav a:hover { color: var(--blue); }
+
+  /* Hero */
+  .hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center;
+    height: clamp(640px, 100vh, 820px); padding-block: 88px 0;
+    background: linear-gradient(#070a1e, #170b36);
+  }
+  .sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .hero h1 { font-size: clamp(52px, 7vw, 92px); font-weight: 700; line-height: .95; }
+  .hero p { font-size: 20px; margin: 22px 0 32px; max-width: 24em; color: var(--ink); }
+  .hero .needs { font-size: 15px; margin: 16px 0 0; color: var(--soft); }
+  .phones { position: relative; align-self: stretch; }
+  .rings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .phones .device { position: absolute; top: 24px; }
+  .phones .rings + .device { width: min(300px, 60%); left: 0; top: 130px; }
+  .phones .device:last-child { width: min(350px, 70%); right: 0; }
+
+  .store {
+    display: inline-block; padding: 15px 28px; border-radius: 14px;
+    background: var(--blue); color: #061027; font-weight: 650; text-decoration: none;
+  }
+  a.store:hover { background: #9bcdff; }
+  .store.soon { background: rgba(115, 184, 255, .14); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--blue); }
+
+  .device {
+    background: #04050d; padding: 9px; border-radius: 50px;
+    box-shadow: 0 0 0 1.5px #59628f, 0 30px 70px rgba(0, 0, 0, .55);
+  }
+  .device img { width: 100%; border-radius: 41px; }
+
+  /* Modes */
+  .mode { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 100px); align-items: center; }
+  .mode .device { width: min(320px, 100%); justify-self: center; }
+  .mode h2 { margin-bottom: 20px; }
+  .mode p + p { margin-top: 16px; }
+  .gravity { background: #0b1a3c; }
+  .supernova { background: #34142c; }
+  .gravity h2 { color: var(--blue); }
+  .supernova h2 { color: var(--orange); }
+
+  /* The red line */
+  .line { border-top: 4px solid var(--red); box-shadow: inset 0 40px 60px -40px rgba(255, 77, 107, .5); }
+
+  /* Badges */
+  .badges { background: var(--nebula); }
+  .badges > p { margin-top: 18px; }
+  .badges ul {
+    list-style: none; margin: 44px 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 20px;
+  }
+  .badges li { font-size: 14px; line-height: 1.4; color: var(--soft); }
+  .badges li img { border-radius: 50%; margin-bottom: 14px; width: 100%; }
+  .badges li b { display: block; color: var(--ink); font: 600 17px/1.2 "Chakra Petch", sans-serif; margin-bottom: 4px; }
+
+  /* Tablet and fair play */
+  .fair { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .fair .device { border-radius: 34px; padding: 14px; }
+  .fair .device img { border-radius: 20px; }
+  dl { margin: 32px 0 0; }
+  dt { font: 600 20px "Chakra Petch", sans-serif; }
+  dd { margin: 4px 0 22px; color: var(--soft); }
+
+  .end { background: var(--blue); color: #061027; text-align: center; }
+  .end img { width: 104px; border-radius: 24px; margin: 0 auto 24px; }
+  .end p { color: #0d2147; margin: 14px auto 28px; }
+  .end .store, .end .store.soon { background: #070a1e; color: var(--ink); box-shadow: none; }
+
+  footer { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; font-size: 15px; color: var(--soft); }
+  footer.band { padding-block: 32px; }
+  footer span { display: flex; flex-wrap: wrap; gap: 0 24px; }
+  footer a { padding: 8px 0; }
+
+  @media (max-width: 1000px) {
+    .hero { height: 640px; }
+    .badges ul { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 32px 20px; }
+  }
+  @media (max-width: 760px) {
+    nav { display: none; }
+    .hero { grid-template-columns: 1fr; height: auto; padding-top: 112px; gap: 40px; }
+    .phones { height: 430px; }
+    .phones .rings + .device { width: 52%; top: 70px; }
+    .phones .device:last-child { width: 64%; top: 0; }
+    .device { border-radius: 38px; padding: 7px; }
+    .device img { border-radius: 31px; }
+    .mode, .fair { grid-template-columns: 1fr; }
+    .mode .device { width: min(280px, 80%); }
+    .mode .device { order: 2; }
+    .badges ul { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <span class="brand"><img src="{{ assets }}/icon.png" alt="" width="180" height="180">Spacey Cannon</span>
+  <nav aria-label="Page sections"><a href="#modes">Modes</a><a href="#badges">Badges</a><a href="#ipad">iPad</a></nav>
+</header>
+
+<main>
+  <section class="band hero">
+    <svg class="sky" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="#fff">
+        <circle cx="90" cy="180" r="1.6"/><circle cx="210" cy="700" r="1.2"/><circle cx="330" cy="120" r="1.2"/>
+        <circle cx="430" cy="640" r="2"/><circle cx="520" cy="210" r="1.4"/><circle cx="610" cy="740" r="1.3"/>
+        <circle cx="690" cy="110" r="2"/><circle cx="700" cy="480" r="1.2"/><circle cx="860" cy="60" r="1.4"/>
+        <circle cx="1010" cy="140" r="1.2"/><circle cx="1290" cy="90" r="2"/><circle cx="1390" cy="420" r="1.5"/>
+        <circle cx="1350" cy="700" r="1.2"/><circle cx="40" cy="480" r="2"/><circle cx="160" cy="330" r="1.1"/>
+      </g>
+    </svg>
+    <div>
+      <h1>Spacey Cannon</h1>
+      <p>Bank a shot off the wall, pop a cluster of orbs, and keep the field above the red line.</p>
+      {{ store_button }}
+      <p class="needs">For iPhone and iPad with iOS or iPadOS 17 and later</p>
+    </div>
+    <div class="phones">
+      <svg class="rings" viewBox="0 0 580 730" preserveAspectRatio="xMidYMin meet" stroke-width="22" aria-hidden="true">
+        <circle cx="530" cy="290" r="215" fill="#73e0dc" fill-opacity=".1" stroke="#73e0dc"/>
+        <circle cx="115" cy="560" r="205" fill="#73b8ff" fill-opacity=".12" stroke="#73b8ff"/>
+        <circle cx="620" cy="620" r="140" fill="#ff8c47" fill-opacity=".14" stroke="#ff8c47"/>
+      </svg>
+      <div class="device"><img src="{{ assets }}/menu.webp" width="720" height="1564" alt="The main menu, with buttons to start Gravity or Supernova"></div>
+      <div class="device"><img src="{{ assets }}/chain.webp" width="720" height="1564" alt="One shot sets off six orbs and the game shows Sextuple hit"></div>
+    </div>
+  </section>
+
+  <section class="band mode gravity" id="modes">
+    <div class="device"><img loading="lazy" src="{{ assets }}/gravity.webp" width="720" height="1564" alt="Gravity mode: an orb pops while the grid behind bends around the others"></div>
+    <div>
+      <h2>Gravity bends every shot</h2>
+      <p>The cannon swings on its own, so all you do is tap to fire. Every orb on the field pulls at your shot as it flies past, and bigger orbs pull harder.</p>
+      <p>Your shot settles where it stops and grows to fill the space, so each miss leaves a new obstacle behind.</p>
+    </div>
+  </section>
+
+  <section class="band mode supernova">
+    <div>
+      <h2>Supernova sets off chains</h2>
+      <p>Drag to line up a ricochet and let go to fire. Orbs start tougher here, but each one that blows up damages everything within its blast.</p>
+      <p>Every extra orb you pop with the same shot doubles what the shot is worth. Six orbs score 32 points, and ten score 512.</p>
+    </div>
+    <div class="device"><img loading="lazy" src="{{ assets }}/supernova.webp" width="720" height="1564" alt="Supernova mode: a dotted aim line bounces off the wall towards a cluster of orbs"></div>
+  </section>
+
+  <section class="band mode line">
+    <div class="device"><img loading="lazy" src="{{ assets }}/red-line.webp" width="720" height="1564" alt="A crowded field of orbs packed down to just above the red line"></div>
+    <div>
+      <h2>Cross the red line and it’s over</h2>
+      <p>Hits count an orb down, and at zero it explodes and frees up space. Miss too often and the field packs down towards your cannon.</p>
+      <p>If you have to stop halfway, your run is saved for later.</p>
+    </div>
+  </section>
+
+  <section class="band badges" id="badges">
+    <h2>Seven badges to brag about</h2>
+    <p>Sign in to Game Center if you’d like to earn them, and to climb the all-time, weekly and best-turn leaderboards for each mode.</p>
+    <ul>
+      <li><img loading="lazy" src="{{ assets }}/badge-pop-star.webp" width="360" height="360" alt=""><b>Pop Star</b>Pop 1,000 orbs</li>
+      <li><img loading="lazy" src="{{ assets }}/badge-serial-popper.webp" width="360" height="360" alt=""><b>Serial Popper</b>Pop 10,000 orbs</li>
+      <li><img loading="lazy" src="{{ assets }}/badge-orbsessed.webp" width="360" height="360" alt=""><b>Orbsessed</b>Pop 100,000 orbs</li>
+      <li><img loading="lazy" src="{{ assets }}/badge-popocalypse-now.webp" width="360" height="360" alt=""><b>Popocalypse Now</b>Pop a million orbs</li>
+      <li><img loading="lazy" src="{{ assets }}/badge-totally-planned-that.webp" width="360" height="360" alt=""><b>Totally Planned That</b>Pop 7 orbs in one shot</li>
+      <li><img loading="lazy" src="{{ assets }}/badge-one-byte-wonder.webp" width="360" height="360" alt=""><b>One Byte Wonder</b>Pop 9 orbs in one shot</li>
+      <li><img loading="lazy" src="{{ assets }}/badge-big-bang-theorist.webp" width="360" height="360" alt=""><b>Big Bang Theorist</b>Pop 10 orbs in one shot</li>
+    </ul>
+  </section>
+
+  <section class="band fair" id="ipad">
+    <div class="device"><img loading="lazy" src="{{ assets }}/ipad.webp" width="1200" height="1600" alt="Gravity mode on an iPad"></div>
+    <div>
+      <h2>Made for iPhone and iPad, with no catches</h2>
+      <dl>
+        <dt>No ads or in-app purchases</dt><dd>The whole game is there from the first launch.</dd>
+        <dt>Plays fully offline</dt><dd>Planes, tunnels and dead zones are all fine.</dd>
+        <dt>No tracking in the game</dt><dd>Scores stay on your device, unless you choose to sign in to Game Center.</dd>
+        <dt>No account needed</dt><dd>Open it and start firing.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band end">
+    <img src="{{ assets }}/icon.png" alt="" width="180" height="180">
+    <h2>Ready, aim, ricochet</h2>
+    <p>Spacey Cannon is made by Studio Solar.</p>
+    {{ store_button }}
+  </section>
+</main>
+
+<footer class="band">
+  <a href="/">Made by Enrico Susatyo</a>
+  <span><a href="/spacey-cannon-privacy-policy.html">Privacy policy</a><a href="mailto:me@esusatyo.net?subject=Spacey%20Cannon">Support</a></span>
+</footer>
+
+</body>
+</html>
