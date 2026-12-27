@@ -3,6 +3,9 @@ permalink: /spacey-cannon/
 # Change to true once the game is live on the App Store. It turns every
 # "Coming soon" label into a download link and adds Apple's app banner in Safari.
 app_store_live: false
+# Change to true once the Mac version is live too. Until then, the line under the
+# download button says that the Mac version is coming soon.
+mac_live: false
 app_store_id: "6788771062"
 ---
 {%- assign assets = "/assets/spacey-cannon" -%}
@@ -187,7 +190,7 @@ app_store_id: "6788771062"
       <h1>Spacey Cannon</h1>
       <p>Bank a shot off the wall, pop a cluster of orbs, and keep the field above the red line.</p>
       {{ store_button }}
-      <p class="needs">For iPhone, iPad and Mac. Needs iOS 17, iPadOS 17 or macOS 14, or newer</p>
+      <p class="needs">{% if page.app_store_live and page.mac_live == false %}For iPhone and iPad with iOS 17, iPadOS 17 or newer. Coming soon to Mac.{% else %}For iPhone, iPad and Mac. Needs iOS 17, iPadOS 17 or macOS 14, or newer.{% endif %}</p>
     </div>
     <div class="phones">
       <svg class="rings" viewBox="0 0 580 730" preserveAspectRatio="xMidYMin meet" stroke-width="22" aria-hidden="true">
@@ -234,7 +237,7 @@ app_store_id: "6788771062"
       <dl>
         <dt>No ads or in-app purchases</dt><dd>The whole game is there from the first launch.</dd>
         <dt>Plays fully offline</dt><dd>Planes, tunnels and dead zones are all fine.</dd>
-        <dt>No tracking in the game</dt><dd>Scores stay on your device unless you sign in to Game Center.</dd>
+        <dt>No tracking in the game</dt><dd>Scores stay on your device unless you’re signed in to Game Center.</dd>
         <dt>No account needed</dt><dd>Open it and start firing.</dd>
         <dt>Leaderboards if you want them</dt><dd>Sign in to Game Center for all-time, weekly and best-turn rankings in each mode.</dd>
       </dl>
