@@ -3,13 +3,19 @@ permalink: /spacey-cannon/
 # Change to true once the game is live on the App Store. It turns every
 # "Coming soon" label into a download link and adds Apple's app banner in Safari.
 app_store_live: false
-# Change to true once the Mac version is live too. Until then, the line under the
-# download button says that the Mac version is coming soon.
+# Change to true once the Mac version is live too. If app_store_live is true and this
+# is still false, the page names only iPhone and iPad and says "Coming soon to Mac".
 mac_live: false
 app_store_id: "6788771062"
 ---
 {%- assign assets = "/assets/spacey-cannon" -%}
 {%- assign store_url = "https://apps.apple.com/app/id" | append: page.app_store_id -%}
+{%- assign devices = "iPhone, iPad and Mac" -%}
+{%- assign mac_pending = false -%}
+{%- if page.app_store_live and page.mac_live == false -%}
+{%- assign devices = "iPhone and iPad" -%}
+{%- assign mac_pending = true -%}
+{%- endif -%}
 {%- capture store_button -%}
 {%- if page.app_store_live -%}
 <a class="store" href="{{ store_url }}" data-umami-event="App Store click">Get it on the App Store</a>
@@ -22,14 +28,14 @@ app_store_id: "6788771062"
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Spacey Cannon: a ricochet puzzle shooter for iPhone, iPad and Mac</title>
+<title>Spacey Cannon: a ricochet puzzle shooter for {{ devices }}</title>
 <meta name="description" content="Bank shots off the walls, pop glowing orbs and keep the field above the red line. Two modes, fully offline, no ads and no in-app purchases.">
 <link rel="canonical" href="https://esusatyo.net/spacey-cannon/">
 <meta name="theme-color" content="#070a1e">
 {% if page.app_store_live %}<meta name="apple-itunes-app" content="app-id={{ page.app_store_id }}">{% endif %}
 <meta property="og:type" content="website">
 <meta property="og:title" content="Spacey Cannon">
-<meta property="og:description" content="A ricochet puzzle shooter for iPhone, iPad and Mac. No ads, no in-app purchases, fully offline.">
+<meta property="og:description" content="A ricochet puzzle shooter for {{ devices }}. No ads, no in-app purchases, fully offline.">
 <meta property="og:url" content="https://esusatyo.net/spacey-cannon/">
 <meta property="og:image" content="https://esusatyo.net{{ assets }}/social.jpg">
 <meta property="og:image:width" content="1200">
@@ -172,7 +178,7 @@ app_store_id: "6788771062"
 
 <header class="band top">
   <span class="brand"><img src="{{ assets }}/icon.png" alt="" width="180" height="180">Spacey Cannon</span>
-  <nav aria-label="Page sections"><a href="#modes">Modes</a><a href="#devices">iPad and Mac</a></nav>
+  <nav aria-label="Page sections"><a href="#modes">Modes</a><a href="#devices">{% if mac_pending %}iPad{% else %}iPad and Mac{% endif %}</a></nav>
 </header>
 
 <main>
@@ -190,7 +196,7 @@ app_store_id: "6788771062"
       <h1>Spacey Cannon</h1>
       <p>Bank a shot off the wall, pop a cluster of orbs, and keep the field above the red line.</p>
       {{ store_button }}
-      <p class="needs">{% if page.app_store_live and page.mac_live == false %}For iPhone and iPad with iOS 17, iPadOS 17 or newer. Coming soon to Mac.{% else %}For iPhone, iPad and Mac. Needs iOS 17, iPadOS 17 or macOS 14, or newer.{% endif %}</p>
+      <p class="needs">{% if mac_pending %}For iPhone and iPad with iOS 17, iPadOS 17 or newer. Coming soon to Mac.{% else %}For iPhone, iPad and Mac. Needs iOS 17, iPadOS 17 or macOS 14, or newer.{% endif %}</p>
     </div>
     <div class="phones">
       <svg class="rings" viewBox="0 0 580 730" preserveAspectRatio="xMidYMin meet" stroke-width="22" aria-hidden="true">
@@ -233,7 +239,7 @@ app_store_id: "6788771062"
   <section class="band fair" id="devices">
     <div class="device"><img loading="lazy" src="{{ assets }}/ipad.webp" width="1200" height="1600" alt="Gravity mode on an iPad"></div>
     <div>
-      <h2>Made for iPhone, iPad and Mac, with no catches</h2>
+      <h2>Made for {{ devices }}, with no catches</h2>
       <dl>
         <dt>No ads or in-app purchases</dt><dd>The whole game is there from the first launch.</dd>
         <dt>Plays fully offline</dt><dd>Planes, tunnels and dead zones are all fine.</dd>
